@@ -61,7 +61,11 @@ development, `dotnet user-secrets set "GitHub:Token" "<token>"`.
 
 ## Running locally
 
-Needs the .NET 11 SDK and Node.js 22.
+Needs the .NET 11 SDK and Node.js 22 or newer. To install Node.js (and npm) on Windows, run
+`scripts\install-node.cmd` (or `scripts\install-node.ps1`). It does nothing if node and npm are already
+installed. It uses winget for the newest LTS, or downloads the checksum-verified installer from nodejs.org
+when winget is missing; `-Major 22` installs Node.js 22, the version the Docker image builds with.
+Open a new terminal (and restart VS Code) afterwards.
 
 ```powershell
 $env:GITHUB_TOKEN = "<token>"
