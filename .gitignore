@@ -1,0 +1,8 @@
+bin/
+obj/
+node_modules/
+dist/
+coverage/
+wwwroot/
+.vs/
+appsettings.*.local.json

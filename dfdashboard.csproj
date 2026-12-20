@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>DFDashboard</RootNamespace>
+    <!-- dotnet user-secrets set "GitHub:Token" "<token>" (read in Development) -->
+    <UserSecretsId>dfdashboard-github-status</UserSecretsId>
+    <!-- Keep tests and frontend sources out of the web project build and publish output. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;js/**;css/**;dist/**;node_modules/**;coverage/**;index.html;package.json;package-lock.json;vite.config.js</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

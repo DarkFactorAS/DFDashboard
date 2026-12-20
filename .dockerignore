@@ -1,0 +1,9 @@
+**/.git
+**/.env
+**/.vs
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/coverage
+tests/
