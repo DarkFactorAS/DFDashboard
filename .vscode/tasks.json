@@ -19,12 +19,14 @@
     },
     {
       // Installs the frontend packages only when node_modules is missing, so F5 stays fast.
+      // On Windows npm.cmd is used: PowerShell would pick npm.ps1, which the default execution
+      // policy blocks ("running scripts is disabled on this system").
       "label": "npm install",
       "type": "shell",
       "command": "npm install",
       "options": { "cwd": "${workspaceFolder}" },
       "windows": {
-        "command": "if (-not (Test-Path node_modules)) { npm install }",
+        "command": "if (-not (Test-Path node_modules)) { npm.cmd install }",
         "options": {
           "cwd": "${workspaceFolder}",
           "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] }
@@ -38,6 +40,7 @@
       "label": "test frontend",
       "type": "shell",
       "command": "npm test",
+      "windows": { "command": "npm.cmd test" },
       "options": { "cwd": "${workspaceFolder}" },
       "dependsOn": "npm install",
       "problemMatcher": [],

@@ -26,6 +26,8 @@
       "request": "launch",
       "preLaunchTask": "npm install",
       "command": "npm run dev",
+      // npm.cmd, not npm.ps1, which PowerShell's default execution policy blocks.
+      "windows": { "command": "npm.cmd run dev" },
       "cwd": "${workspaceFolder}",
       // Must match uriFormat below and ASPNETCORE_URLS of the API configuration.
       "env": {
@@ -46,6 +48,7 @@
       "request": "launch",
       "preLaunchTask": "npm install",
       "command": "npx vitest run",
+      "windows": { "command": "npx.cmd vitest run" },
       "cwd": "${workspaceFolder}"
     }
   ],
