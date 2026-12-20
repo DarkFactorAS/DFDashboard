@@ -87,6 +87,19 @@ debugger. Tasks: `build dfdashboard` (Ctrl+Shift+B), `test dfdashboard`, `test f
 VS Code passes its own environment to the API, so set `GITHUB_TOKEN` before starting VS Code, or use
 `dotnet user-secrets set "GitHub:Token" "<token>"` in this folder.
 
+### AI agent skills
+
+`.agents/skills` is a git submodule of [DarkFactorAS/AISkills](https://github.com/DarkFactorAS/AISkills)
+(branch `main`) that holds the AI skills and instructions. See [AGENTS.md](AGENTS.md).
+
+```bash
+git clone --recurse-submodules <url>   # new clone
+git submodule update --init            # existing clone
+```
+
+Dependabot opens a PR every week when AISkills `main` moves. The folder is excluded from the
+build, the publish output and the Docker image.
+
 ## Tests
 
 ```powershell
