@@ -3,9 +3,9 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 // Dev server port and API target can be overridden:
-// DFDASHBOARD_DEV_PORT (default 5174) and DFDASHBOARD_API_URL (default http://localhost:5000).
-const devPort = Number(process.env.DFDASHBOARD_DEV_PORT) || 5174;
-const apiUrl = process.env.DFDASHBOARD_API_URL || "http://localhost:5000";
+// DFDASHBOARD_DEV_PORT (default 8291) and DFDASHBOARD_API_URL (default http://localhost:8292).
+const devPort = Number(process.env.DFDASHBOARD_DEV_PORT) || 8291;
+const apiUrl = process.env.DFDASHBOARD_API_URL || "http://localhost:8292";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

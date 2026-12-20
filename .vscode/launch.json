@@ -1,0 +1,60 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Backend: ASP.NET Core API on http://localhost:8292 (the port the Vite dev server proxies /api to).
+      // The GitHub token comes from GITHUB_TOKEN in your environment or from dotnet user-secrets.
+      "name": "DFDashboard: API (.NET)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build dfdashboard",
+      "program": "${workspaceFolder}/bin/Debug/net11.0/dfdashboard.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:8292"
+      },
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      // Frontend: Vite dev server with hot reload on http://localhost:8291. Once it is up, VS Code opens
+      // Chrome with the JS debugger attached, so breakpoints in js/*.jsx work.
+      "name": "DFDashboard: Frontend (Vite + Chrome)",
+      "type": "node-terminal",
+      "request": "launch",
+      "preLaunchTask": "npm install",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}",
+      // Must match uriFormat below and ASPNETCORE_URLS of the API configuration.
+      "env": {
+        "DFDASHBOARD_DEV_PORT": "8291",
+        "DFDASHBOARD_API_URL": "http://localhost:8292"
+      },
+      "serverReadyAction": {
+        "pattern": "Local:",
+        "uriFormat": "http://localhost:8291",
+        "action": "debugWithChrome",
+        "webRoot": "${workspaceFolder}"
+      }
+    },
+    {
+      // Frontend unit tests (Vitest) under the debugger.
+      "name": "DFDashboard: Frontend tests (Vitest)",
+      "type": "node-terminal",
+      "request": "launch",
+      "preLaunchTask": "npm install",
+      "command": "npx vitest run",
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      // F5 target for day-to-day work: API + Vite + browser, stopped together.
+      "name": "DFDashboard: Full stack",
+      "configurations": ["DFDashboard: API (.NET)", "DFDashboard: Frontend (Vite + Chrome)"],
+      "stopAll": true
+    }
+  ]
+}

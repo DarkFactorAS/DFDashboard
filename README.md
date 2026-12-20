@@ -65,12 +65,23 @@ Needs the .NET 11 SDK and Node.js 22.
 
 ```powershell
 $env:GITHUB_TOKEN = "<token>"
-dotnet run                 # API on http://localhost:5000
+dotnet run                 # API on http://localhost:8292
 npm install
-npm run dev                # page on http://localhost:5174, /api proxied to :5000
+npm run dev                # page on http://localhost:8291, /api proxied to :8292
 ```
 
 `DFDASHBOARD_DEV_PORT` and `DFDASHBOARD_API_URL` change the Vite port and API target.
+
+### VS Code
+
+Open the `DFDashboard` folder and press F5 with **DFDashboard: Full stack**: it builds and starts the
+API, runs `npm install` if `node_modules` is missing, starts Vite and opens Chrome with the debugger
+attached, so breakpoints work in both the C# and the `js/*.jsx` code. The API and frontend can also be
+started on their own, and **DFDashboard: Frontend tests (Vitest)** runs the frontend tests under the
+debugger. Tasks: `build dfdashboard` (Ctrl+Shift+B), `test dfdashboard`, `test frontend`.
+
+VS Code passes its own environment to the API, so set `GITHUB_TOKEN` before starting VS Code, or use
+`dotnet user-secrets set "GitHub:Token" "<token>"` in this folder.
 
 ## Tests
 
