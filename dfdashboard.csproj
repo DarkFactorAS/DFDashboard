@@ -7,7 +7,7 @@
     <RootNamespace>DFDashboard</RootNamespace>
     <!-- dotnet user-secrets set "GitHub:Token" "<token>" (read in Development) -->
     <UserSecretsId>dfdashboard-github-status</UserSecretsId>
-    <!-- Keep tests and frontend sources out of the web project build and publish output. -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;js/**;css/**;dist/**;node_modules/**;coverage/**;index.html;package.json;package-lock.json;vite.config.js</DefaultItemExcludes>
+    <!-- Keep tests, frontend sources and agent skills (.agents) out of the web project build and publish output. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;js/**;css/**;dist/**;node_modules/**;coverage/**;index.html;package.json;package-lock.json;vite.config.js;.agents/**</DefaultItemExcludes>
   </PropertyGroup>
 </Project>
